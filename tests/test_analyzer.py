@@ -2,7 +2,6 @@ import pytest
 from schemas.detection import BoundingBox, PersonDetection
 from tools.analyzer import analyze_queue, compute_capacity_status, SCENARIO_PRESETS
 
-# Finding 16: use shared helper from helpers.py (removed local duplicate)
 from helpers import make_detections
 
 
@@ -63,7 +62,7 @@ def test_custom_scenario():
 
 
 def test_custom_scenario_zero_seconds_raises():
-    """Finding 14: custom_service_seconds must be positive."""
+    """Zero is not a valid service time."""
     with pytest.raises(ValueError, match="positive"):
         analyze_queue(make_detections(2), scenario="Custom", custom_service_seconds=0)
 
@@ -84,7 +83,6 @@ def test_scenario_field_set():
     assert result.scenario == "Fast food"
 
 
-# Finding 17: renamed from test_boundary_exactly_5_min (misleading — tests 4.5 min, not 5)
 def test_boundary_below_5_min():
     # 3 people × 90s = 4.5 min < 5 → short wait
     result = analyze_queue(make_detections(3), scenario="Coffee shop")

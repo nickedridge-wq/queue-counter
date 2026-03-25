@@ -2,15 +2,15 @@
 
 A real-time queue monitoring tool built with [Streamlit](https://streamlit.io) and the [Roboflow Inference SDK](https://github.com/roboflow/inference). Upload a photo or use your webcam to detect people, count the queue, and estimate wait time based on configurable venue scenarios.
 
-<!-- Add a demo screenshot here: docs/demo.png -->
+![Demo](docs/demo.png)
 
 ## Features
 
-- Person detection via the Roboflow Inference SDK (COCO v3 model, no GPU required)
+- Person detection via the Roboflow Inference SDK (COCO v40 model, no GPU required)
 - Wait-time estimation for configurable scenarios (supermarket, coffee shop, fast food, DMV, custom)
 - Capacity utilisation tracking with OK / WARNING / CRITICAL tiers
 - Count-based alert banners
-- Session history with CSV export
+
 - Annotated output image with numbered bounding boxes
 
 ## Why Roboflow?
@@ -41,7 +41,7 @@ Person detections (list of bounding boxes + confidence scores)
     └─▶ annotator.py  →  annotated PNG (bounding boxes + labels)
     │
     ▼
-Streamlit UI (metrics, annotated image, session history, CSV export)
+Streamlit UI (metrics, annotated image, alerts, capacity tracking)
 ```
 
 ## Setup
@@ -95,7 +95,9 @@ All settings are available in the sidebar at runtime:
 
 ## Model
 
-This project uses Roboflow's hosted [COCO v3](https://universe.roboflow.com/microsoft/coco) model for person detection. To swap in a custom-trained model, update `_MODEL_ID` in `tools/detector.py`:
+This project uses Roboflow's hosted [COCO v40](https://universe.roboflow.com/microsoft/coco) model for person detection (YOLOv8, July 2025 deployment — significantly more accurate than earlier COCO versions).
+
+**Production upgrade path:** [RF-DETR](https://blog.roboflow.com/rf-detr/) is Roboflow's transformer-based detector that achieves state-of-the-art accuracy on COCO (53–55 mAP). Fine-tuning RF-DETR on a custom crowd/queue dataset would give the highest accuracy for this use case. To swap in any custom-trained model, update `_MODEL_ID` in `tools/detector.py`:
 
 ```python
 _MODEL_ID = "your-workspace/your-model/1"

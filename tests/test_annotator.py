@@ -6,7 +6,6 @@ from PIL import Image
 from schemas.detection import BoundingBox, PersonDetection
 from tools.annotator import annotate_image
 
-# Finding 16: removed local make_detections, use shared helper from helpers.py
 from helpers import make_detections as _make_detections
 
 
@@ -60,7 +59,7 @@ def test_image_size_preserved():
 
 
 def test_error_on_bad_input():
-    with pytest.raises((ValueError, AttributeError, Exception)):
+    with pytest.raises((ValueError, AttributeError)):
         annotate_image("not_an_image", [])  # type: ignore
 
 

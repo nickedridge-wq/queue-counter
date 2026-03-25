@@ -47,7 +47,7 @@ def annotate_image(
     overlay_font = _get_font(overlay_font_size)
     box_thickness = max(2, w // 400)
 
-    if len(detections) == 0:
+    if not detections:
         draw.rectangle([(0, 0), (w - 1, h - 1)], outline=GREEN, width=box_thickness)
         label = "Queue Clear"
         bbox = draw.textbbox((0, 0), label, font=overlay_font)

@@ -1,5 +1,3 @@
-from datetime import datetime
-
 from pydantic import BaseModel
 
 
@@ -30,10 +28,3 @@ class CapacityStatus(BaseModel):
     utilisation_pct: float   # 0–100
     tier: str                # "OK" | "WARNING" | "CRITICAL"
 
-
-class SessionEntry(BaseModel):
-    timestamp: datetime
-    count: int
-    wait_minutes: float
-    scenario: str
-    capacity_pct: float | None

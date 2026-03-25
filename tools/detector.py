@@ -12,7 +12,7 @@ from schemas.detection import BoundingBox, PersonDetection
 logger = logging.getLogger(__name__)
 
 _API_URL = "https://detect.roboflow.com"
-_MODEL_ID = "coco/3"
+_MODEL_ID = "coco/40"
 
 
 def _get_client(confidence_threshold: float) -> InferenceHTTPClient:
@@ -29,7 +29,7 @@ def _get_client(confidence_threshold: float) -> InferenceHTTPClient:
 
 def detect_people(
     image: Image.Image,
-    confidence_threshold: float = 0.35,
+    confidence_threshold: float = 0.45,
 ) -> list[PersonDetection]:
     if not isinstance(image, Image.Image):
         raise ValueError("image must be a PIL Image")

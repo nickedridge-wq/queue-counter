@@ -1,9 +1,8 @@
-# Finding 7: removed sys.path.insert hack — pyproject.toml handles package resolution
 import numpy as np
 import pytest
 from PIL import Image
 
-from schemas.detection import BoundingBox, PersonDetection  # used by sample_detections fixture
+from schemas.detection import BoundingBox, PersonDetection
 
 
 @pytest.fixture
@@ -18,6 +17,3 @@ def sample_detections():
         PersonDetection(index=2, confidence=0.75, bbox=BoundingBox(x=200, y=150, width=55, height=115)),
         PersonDetection(index=3, confidence=0.60, bbox=BoundingBox(x=300, y=300, width=65, height=125)),
     ]
-
-
-# Finding 16: shared make_detections helper lives in tests/helpers.py (importable module)
