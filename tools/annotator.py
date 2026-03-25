@@ -14,11 +14,20 @@ OVERLAY_BG = (0, 0, 0)
 OVERLAY_TEXT = (255, 255, 255)
 
 
+_FONT_PATHS = [
+    "/System/Library/Fonts/Helvetica.ttc",               # macOS
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",   # Debian/Ubuntu
+    "C:/Windows/Fonts/arial.ttf",                        # Windows
+]
+
+
 def _get_font(size: int) -> ImageFont.ImageFont:
-    try:
-        return ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", size)
-    except Exception:
-        return ImageFont.load_default()
+    for path in _FONT_PATHS:
+        try:
+            return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
 
 
 def annotate_image(
