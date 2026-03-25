@@ -1,6 +1,5 @@
 import pytest
-from schemas.detection import BoundingBox, PersonDetection
-from tools.analyzer import analyze_queue, compute_capacity_status, SCENARIO_PRESETS
+from tools.analyzer import analyze_queue, compute_capacity_status
 
 from helpers import make_detections
 

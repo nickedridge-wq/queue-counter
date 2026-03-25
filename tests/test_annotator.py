@@ -3,7 +3,7 @@ import pytest
 import numpy as np
 from PIL import Image
 
-from schemas.detection import BoundingBox, PersonDetection
+from schemas.detection import PersonDetection
 from tools.annotator import annotate_image
 
 from helpers import make_detections as _make_detections

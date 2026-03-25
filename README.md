@@ -10,7 +10,6 @@ A real-time queue monitoring tool built with [Streamlit](https://streamlit.io) a
 - Wait-time estimation for configurable scenarios (supermarket, coffee shop, fast food, DMV, custom)
 - Capacity utilisation tracking with OK / WARNING / CRITICAL tiers
 - Count-based alert banners
-
 - Annotated output image with numbered bounding boxes
 
 ## Why Roboflow?

@@ -1,7 +1,6 @@
 from unittest.mock import patch
 
 import pytest
-from PIL import Image
 from inference_sdk.http.errors import HTTPCallErrorError, HTTPClientError
 
 from tools.detector import detect_people
